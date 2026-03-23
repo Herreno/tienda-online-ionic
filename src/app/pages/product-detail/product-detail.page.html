@@ -1,0 +1,60 @@
+<!--
+  ProductDetailPage - Detalle completo de un producto
+  Muestra imagen, título, precio, categoría, calificación y descripción.
+  Botón para agregar al carrito.
+  
+  @author Estudiante
+  @version 1.0.0
+-->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-back-button defaultHref="/tabs/tab1"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Detalle</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Indicador de carga -->
+  <div *ngIf="isLoading" class="loading-container">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+  </div>
+
+  <!-- Contenido del producto -->
+  <div *ngIf="product && !isLoading">
+    <!-- Imagen del producto -->
+    <div class="detail-img-container">
+      <img [src]="product.image" [alt]="product.title" />
+    </div>
+
+    <!-- Categoría como chip -->
+    <ion-chip color="primary">
+      <ion-label>{{ product.category | titlecase }}</ion-label>
+    </ion-chip>
+
+    <!-- Título del producto -->
+    <h1 class="detail-title">{{ product.title }}</h1>
+
+    <!-- Precio y calificación -->
+    <div class="detail-info">
+      <span class="detail-price">${{ product.price.toFixed(2) }}</span>
+      <span class="detail-rating">
+        <ion-icon name="star-outline" color="warning"></ion-icon>
+        {{ product.rating.rate }} ({{ product.rating.count }} reseñas)
+      </span>
+    </div>
+
+    <!-- Descripción del producto -->
+    <p class="detail-description">{{ product.description }}</p>
+
+    <!-- Botón agregar al carrito -->
+    <ion-button expand="block" (click)="addToCart()" class="add-cart-btn">
+      <ion-icon name="cart-outline" slot="start"></ion-icon>
+      Agregar al Carrito
+    </ion-button>
+  </div>
+
+</ion-content>

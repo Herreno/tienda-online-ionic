@@ -1,0 +1,100 @@
+/**
+ * Estilos de la página del Carrito de Compras
+ * @author Estudiante
+ * @version 1.0.0
+ */
+
+/* Carrito vacío centrado */
+.empty-cart {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  height: 60vh;
+  text-align: center;
+  color: var(--ion-color-medium);
+
+  .empty-icon {
+    font-size: 80px;
+    margin-bottom: 16px;
+  }
+
+  h2 {
+    margin-bottom: 8px;
+  }
+}
+
+/* Título del producto en el carrito */
+ion-label h3 {
+  font-size: 14px;
+  font-weight: 600;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* Precio individual */
+.item-price {
+  color: var(--ion-color-primary);
+  font-weight: bold;
+}
+
+/* Controles de cantidad */
+.quantity-controls {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+/* Número de cantidad */
+.quantity {
+  font-size: 16px;
+  font-weight: bold;
+  min-width: 24px;
+  text-align: center;
+}
+
+/* Subtotal por ítem */
+.item-subtotal {
+  font-weight: bold;
+  font-size: 16px;
+}
+
+/* Miniatura del producto */
+ion-thumbnail {
+  --size: 60px;
+  --border-radius: 8px;
+
+  img {
+    object-fit: contain;
+    background: #fff;
+    padding: 4px;
+  }
+}
+
+/* Footer del carrito */
+.cart-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 8px 16px;
+}
+
+/* Total */
+.cart-total {
+  font-size: 18px;
+
+  strong {
+    color: var(--ion-color-primary);
+    font-size: 22px;
+    margin-left: 8px;
+  }
+}
+
+/* Botones del footer */
+.cart-actions {
+  display: flex;
+  gap: 8px;
+}

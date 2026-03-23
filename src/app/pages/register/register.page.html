@@ -1,0 +1,94 @@
+<!--
+  RegisterPage - Template de Registro de Usuarios
+  Formulario con campos para crear una nueva cuenta.
+  
+  @author Estudiante
+  @version 1.0.0
+-->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <!-- Botón para regresar al login -->
+      <ion-back-button defaultHref="/login"></ion-back-button>
+    </ion-buttons>
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- Campo de nombre -->
+  <ion-item>
+    <ion-input
+      label="Nombre"
+      labelPlacement="floating"
+      type="text"
+      [(ngModel)]="firstname"
+      placeholder="Ingrese su nombre">
+    </ion-input>
+  </ion-item>
+
+  <!-- Campo de apellido -->
+  <ion-item>
+    <ion-input
+      label="Apellido"
+      labelPlacement="floating"
+      type="text"
+      [(ngModel)]="lastname"
+      placeholder="Ingrese su apellido">
+    </ion-input>
+  </ion-item>
+
+  <!-- Campo de email -->
+  <ion-item>
+    <ion-input
+      label="Email"
+      labelPlacement="floating"
+      type="email"
+      [(ngModel)]="email"
+      placeholder="correo@ejemplo.com">
+    </ion-input>
+  </ion-item>
+
+  <!-- Campo de nombre de usuario -->
+  <ion-item>
+    <ion-input
+      label="Usuario"
+      labelPlacement="floating"
+      type="text"
+      [(ngModel)]="username"
+      placeholder="Elija un nombre de usuario">
+    </ion-input>
+  </ion-item>
+
+  <!-- Campo de contraseña -->
+  <ion-item>
+    <ion-input
+      label="Contraseña"
+      labelPlacement="floating"
+      type="password"
+      [(ngModel)]="password"
+      placeholder="Elija una contraseña">
+    </ion-input>
+  </ion-item>
+
+  <!-- Mensaje de éxito o error -->
+  <ion-text [color]="isError ? 'danger' : 'success'" *ngIf="message">
+    <p style="text-align: center; margin-top: 12px;">{{ message }}</p>
+  </ion-text>
+
+  <!-- Botón de registrarse -->
+  <ion-button
+    expand="block"
+    (click)="onRegister()"
+    [disabled]="isLoading"
+    style="margin-top: 24px;">
+    <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+    <span *ngIf="!isLoading">
+      <ion-icon name="person-add-outline" slot="start"></ion-icon>
+      Registrarse
+    </span>
+  </ion-button>
+
+</ion-content>

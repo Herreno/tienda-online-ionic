@@ -1,0 +1,85 @@
+<!--
+  LoginPage - Template de Inicio de Sesión
+  
+  Formulario de login con campos de usuario y contraseña.
+  Incluye validación, indicador de carga y mensaje de error.
+  Botón para navegar al registro de nuevos usuarios.
+  
+  @author Estudiante
+  @version 1.0.0
+-->
+
+<!-- Encabezado de la página -->
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Tienda Online</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<!-- Contenido principal -->
+<ion-content class="ion-padding">
+
+  <!-- Título de bienvenida -->
+  <div class="login-header">
+    <h1>Bienvenido</h1>
+    <p>Inicia sesión para continuar</p>
+  </div>
+
+  <!-- Campo de usuario -->
+  <ion-item>
+    <ion-input
+      label="Usuario"
+      labelPlacement="floating"
+      type="text"
+      [(ngModel)]="username"
+      placeholder="Ingrese su usuario">
+    </ion-input>
+  </ion-item>
+
+  <!-- Campo de contraseña -->
+  <ion-item>
+    <ion-input
+      label="Contraseña"
+      labelPlacement="floating"
+      type="password"
+      [(ngModel)]="password"
+      placeholder="Ingrese su contraseña">
+    </ion-input>
+  </ion-item>
+
+  <!-- Mensaje de error (se muestra solo si hay error) -->
+  <ion-text color="danger" *ngIf="errorMessage">
+    <p class="error-text">{{ errorMessage }}</p>
+  </ion-text>
+
+  <!-- Botón de iniciar sesión -->
+  <ion-button
+    expand="block"
+    (click)="onLogin()"
+    [disabled]="isLoading"
+    class="login-btn">
+    <ion-spinner *ngIf="isLoading" name="crescent"></ion-spinner>
+    <span *ngIf="!isLoading">
+      <ion-icon name="log-in-outline" slot="start"></ion-icon>
+      Iniciar Sesión
+    </span>
+  </ion-button>
+
+  <!-- Botón para ir al registro -->
+  <ion-button
+    expand="block"
+    fill="outline"
+    (click)="goToRegister()"
+    class="register-btn">
+    <ion-icon name="person-add-outline" slot="start"></ion-icon>
+    Crear Cuenta
+  </ion-button>
+
+  <!-- Credenciales de prueba (solo para desarrollo) -->
+  <div class="test-credentials">
+    <p><strong>Credenciales de prueba:</strong></p>
+    <p>Usuario: mor_2314</p>
+    <p>Contraseña: 83r5^_</p>
+  </div>
+
+</ion-content>

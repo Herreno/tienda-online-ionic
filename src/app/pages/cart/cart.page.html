@@ -1,0 +1,89 @@
+<!--
+  CartPage - Carrito de Compras
+  Lista de productos agregados con controles de cantidad,
+  subtotales por producto y total general.
+  
+  @author Estudiante
+  @version 1.0.0
+-->
+
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Carrito de Compras</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+
+  <!-- Mensaje cuando el carrito está vacío -->
+  <div *ngIf="cartItems.length === 0" class="empty-cart">
+    <ion-icon name="cart-outline" class="empty-icon"></ion-icon>
+    <h2>Tu carrito está vacío</h2>
+    <p>Agrega productos desde la tienda</p>
+  </div>
+
+  <!-- Lista de productos en el carrito -->
+  <ion-list *ngIf="cartItems.length > 0">
+    <ion-item *ngFor="let item of cartItems">
+      <!-- Miniatura del producto -->
+      <ion-thumbnail slot="start">
+        <img [src]="item.product.image" [alt]="item.product.title" />
+      </ion-thumbnail>
+
+      <!-- Información del producto -->
+      <ion-label>
+        <h3>{{ item.product.title }}</h3>
+        <p class="item-price">${{ item.product.price.toFixed(2) }}</p>
+        
+        <!-- Controles de cantidad -->
+        <div class="quantity-controls">
+          <!-- Botón decrementar -->
+          <ion-button size="small" fill="outline" (click)="decreaseQuantity(item)">
+            <ion-icon name="remove-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+          
+          <!-- Cantidad actual -->
+          <span class="quantity">{{ item.quantity }}</span>
+          
+          <!-- Botón incrementar -->
+          <ion-button size="small" fill="outline" (click)="increaseQuantity(item)">
+            <ion-icon name="add-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+
+          <!-- Botón eliminar -->
+          <ion-button size="small" fill="clear" color="danger" (click)="removeItem(item.product.id)">
+            <ion-icon name="trash-outline" slot="icon-only"></ion-icon>
+          </ion-button>
+        </div>
+      </ion-label>
+
+      <!-- Subtotal del ítem -->
+      <ion-text slot="end" class="item-subtotal">
+        ${{ (item.product.price * item.quantity).toFixed(2) }}
+      </ion-text>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<!-- Footer fijo con el total y botones -->
+<ion-footer *ngIf="cartItems.length > 0">
+  <ion-toolbar>
+    <div class="cart-footer">
+      <!-- Total del carrito -->
+      <div class="cart-total">
+        <span>Total:</span>
+        <strong>${{ total.toFixed(2) }}</strong>
+      </div>
+      <!-- Botones de acción -->
+      <div class="cart-actions">
+        <ion-button size="small" fill="outline" color="medium" (click)="clearCart()">
+          Vaciar
+        </ion-button>
+        <ion-button size="small" color="success">
+          Pagar
+        </ion-button>
+      </div>
+    </div>
+  </ion-toolbar>
+</ion-footer>
